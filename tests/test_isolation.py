@@ -7,13 +7,15 @@ import subprocess
 import sys
 import unittest
 
-from support import LAB, Workspace, environment, needs_pwsh, state
+from support import LAB, Workspace, environment, lab, needs_pwsh, state
 
 AUDITED = r"""
 import os, runpy, sys
 seen = []
 def hook(event, args):
-    if event.startswith("socket.") or event in ("subprocess.Popen", "os.system", "os.exec", "os.posix_spawn",
+    if event in ("subprocess.Popen", "os.posix_spawn"):
+        seen.append([event, (args[0], args[1])])
+    elif event.startswith("socket.") or event in ("os.system", "os.exec",
                                                 "os.spawn", "os.startfile", "winreg.OpenKey", "winreg.CreateKey"):
         seen.append([event, str(args[0]) if args else ""])
     elif event == "open" and len(args) > 1 and isinstance(args[1], str) and any(c in args[1] for c in "wax+"):
@@ -64,12 +66,16 @@ class Isolation(unittest.TestCase):
             code, out, events = audited(ws, b"init ready\n")
             self.assertEqual(code, 0)
             here = os.path.realpath(ws.path)
-            starts = [e for e in events if e[0] == "subprocess.Popen"]
-            self.assertEqual(len(starts), 1)
-            self.assertTrue(os.path.basename(starts[0][1]).startswith("pwsh"), starts)
+            command = lab.worker_command()
+            expected = (None, subprocess.list2cmdline(command)) if os.name == "nt" else (command[0], command)
+            launches = [e for e in events if e[0] in ("subprocess.Popen", "os.posix_spawn")]
+            allowed = [[["subprocess.Popen", expected]]]
+            if os.name == "posix":
+                allowed.append([["subprocess.Popen", expected], ["os.posix_spawn", expected]])
+            self.assertIn(launches, allowed)
             self.assertFalse([e for e in events if e[0].startswith("socket.")])
             for event, path in events:
-                if event != "subprocess.Popen":
+                if event not in ("subprocess.Popen", "os.posix_spawn"):
                     self.assertTrue(path == here or path.startswith(here + os.sep), (event, path))
             self.assertEqual(ws.files(), ["state.json", "state.lock"])
 

@@ -110,10 +110,13 @@ class Demonstrations(unittest.TestCase):
         with tempfile.TemporaryDirectory() as base:
             target = os.path.join(base, "out")
             os.mkdir(target, 0o700)
+            before = os.stat(target)
             with self.assertRaises(FileExistsError):
                 runner.publish(target, {"a.txt": "x"})
             self.assertEqual(os.listdir(target), [])
-            self.assertEqual(os.stat(target).st_mode & 0o777, 0o700)
+            after = os.stat(target)
+            self.assertTrue(os.path.samestat(before, after))
+            self.assertEqual(after.st_mode, before.st_mode)
 
     def test_a_failed_summary_write_exits_2_without_traceback(self):
         if not os.path.exists("/dev/full"):
