@@ -42,9 +42,11 @@ jobs:
           test "${PIPESTATUS[0]}" -eq 0
           if grep -q "ResourceWarning" unit.log; then echo "ResourceWarning found"; exit 1; fi
           if grep -q "PowerShell 7 is not installed" unit.log; then echo "a PowerShell test was skipped"; exit 1; fi
-      - name: Privacy scan (self-test, tracked files, then an ephemeral positive control)
+      - name: Privacy self-test (requires POSIX permissions and named pipes)
+        if: runner.os == 'Linux'
+        run: python tests/privacy_scan.py --self-test
+      - name: Scan tracked files and check a planted address
         run: |
-          python tests/privacy_scan.py --self-test
           python tests/privacy_scan.py
           line=$(( $(wc -l < README.md) + 1 ))
           printf 'contact: someone%sexample.org\n' '@' >> README.md
@@ -62,6 +64,8 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
+      - name: Run the Python 3.12 privacy self-test on Linux
+        run: python tests/privacy_scan.py --self-test
       - name: detect-secrets with default filters, checked against the reviewed baseline
         run: |
           pip install "detect-secrets==1.5.0"

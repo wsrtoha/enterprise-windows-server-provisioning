@@ -113,9 +113,10 @@ This runs eight scenarios, T01 to T08, step by step through the real command, an
 
 ```
 python3 -B -W always::ResourceWarning -m unittest discover -s tests
-python3 tests/privacy_scan.py --self-test
 python3 tests/privacy_scan.py
 ```
+
+Run `python3 tests/privacy_scan.py --self-test` on Linux. It checks Unix permissions and named pipes. CI runs this self-test on Linux with Python 3.11, 3.12 and 3.13. Both Linux and Windows scan tracked files and verify that the scanner flags a planted email address.
 
 Tests that need PowerShell 7 are skipped when it is not installed and fail instead when `LAB_REQUIRE_PWSH=1`, which CI sets on Ubuntu and Windows. The credential gate needs `detect-secrets` 1.5.0: `python3 tests/credential_gate.py` and `python3 tests/credential_gate.py --unfiltered`. The tests run the 45 frozen scenarios (99 steps) and the additional checks listed in [docs/requirements-to-tests.md](docs/requirements-to-tests.md).
 
