@@ -1,8 +1,18 @@
-# enterprise-windows-server-provisioning
+# Windows Server provisioning lab
 
-This offline lab takes one invented server profile through plan, apply, simulated boot, validation and rollback. A Windows operator needs to know which settings will change before touching a server. What survives a process that stops halfway matters too, and so does knowing when rollback is safe. The lab runs those decisions through a small, explicit state machine and shows every step.
+Plan a change, simulate a restart and restore the previous settings in an offline PowerShell lab. The simulator stores three values before applying a profile. Rollback restores that snapshot, including settings the profile left untouched.
 
-Version 0.1.1. It is a lab, not an installer. It changes no real server: no registry, service, scheduled task, network, credential, elevation or reboot. Every profile and setting is invented, and the only files it writes are `state.json` and `state.lock` in a private working directory you choose.
+Version 0.1.1. It is a lab, not an installer. It changes no real server: no registry, service, scheduled task, network, credential, elevation or reboot. It never installs a role. During normal operation it writes only its local state and lock files.
+
+## How the settings relate to Windows Server
+
+| Lab setting | Windows Server example | What the simulation leaves out |
+|---|---|---|
+| `feature` | Inspect a role with `Get-WindowsFeature`. An administrator could install it with `Install-WindowsFeature`. | Dependencies, installation sources and real restarts |
+| `cache` | An application's cache budget compared with its available capacity | The lab uses invented units. Windows has no single equivalent for this application setting. |
+| `startup` | Inspect a service's `StartType` with `Get-Service`. An administrator could change it with `Set-Service`. | Service dependencies, delayed start and whether the service is running |
+
+The table describes analogies. The simulation runs none of these commands.
 
 ## How it is built
 
