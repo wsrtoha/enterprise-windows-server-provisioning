@@ -1,0 +1,118 @@
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  tests:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            python-version: "3.11"
+          - os: ubuntu-24.04
+            python-version: "3.13"
+          - os: windows-2025
+            python-version: "3.12"
+    env:
+      LAB_REQUIRE_PWSH: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Log the PowerShell the lab will use (fails if PowerShell 7.4 or later is missing)
+        run: |
+          lab_pwsh=$(python -B -c "import sys; sys.path.insert(0, '.'); import lab; print(lab.find_pwsh() or '')")
+          test -n "$lab_pwsh" || { echo "no PowerShell 7 at a path the lab accepts"; exit 1; }
+          echo "lab uses: ${lab_pwsh}"
+          "$lab_pwsh" -NoLogo -NoProfile -NonInteractive -Command '$PSVersionTable.PSVersion.ToString(); if ($PSVersionTable.PSVersion -lt [version]"7.4") { exit 1 }'
+      - name: Unit and scenario tests (any ResourceWarning or skipped PowerShell test fails the job)
+        run: |
+          python -B -W always::ResourceWarning -m unittest discover -s tests -v 2>&1 | tee unit.log
+          test "${PIPESTATUS[0]}" -eq 0
+          if grep -q "ResourceWarning" unit.log; then echo "ResourceWarning found"; exit 1; fi
+          if grep -q "PowerShell 7 is not installed" unit.log; then echo "a PowerShell test was skipped"; exit 1; fi
+      - name: Privacy scan (self-test, tracked files, then an ephemeral positive control)
+        run: |
+          python tests/privacy_scan.py --self-test
+          python tests/privacy_scan.py
+          line=$(( $(wc -l < README.md) + 1 ))
+          printf 'contact: someone%sexample.org\n' '@' >> README.md
+          if python tests/privacy_scan.py > control.log; then echo "planted address not detected"; exit 1; fi
+          grep -q "^P-2 README.md:${line}\s*$" control.log || { echo "planted address not reported at README.md:${line}"; exit 1; }
+          git checkout -- README.md
+          python tests/privacy_scan.py
+  secret-scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: detect-secrets with default filters, checked against the reviewed baseline
+        run: |
+          pip install "detect-secrets==1.5.0"
+          python3 tests/credential_gate.py --self-test
+          python3 tests/credential_gate.py
+      - name: detect-secrets with all default filters disabled, checked against its own reviewed baseline
+        run: python3 tests/credential_gate.py --unfiltered
+      - name: Ephemeral positive control in both modes
+        run: |
+          line=$(( $(wc -l < README.md) + 1 ))
+          printf 'aws_key = "%s%s"\n' 'AKIA' 'IOSFODNN7EXAMPLE' >> README.md
+          for mode in "" "--unfiltered"; do
+            if python3 tests/credential_gate.py $mode > control.log; then echo "planted key not detected ($mode)"; exit 1; fi
+            grep -q "FINDING not in baseline: README.md:${line} " control.log || { echo "planted key not reported at README.md:${line} ($mode)"; exit 1; }
+          done
+          git checkout -- README.md
+          python3 tests/credential_gate.py
+  demos:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    needs: tests
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Demonstrations with the real PowerShell engine
+        run: |
+          lab_pwsh=$(python3 -B -c "import sys; sys.path.insert(0, '.'); import lab; print(lab.find_pwsh() or '')")
+          test -n "$lab_pwsh" || { echo "no PowerShell 7 at a path the lab accepts"; exit 1; }
+          echo "lab uses: ${lab_pwsh}"
+          "$lab_pwsh" -NoLogo -NoProfile -NonInteractive -Command '$PSVersionTable.PSVersion.ToString()'
+          python3 -B demo/run_demo.py --output "${{ runner.temp }}/demo-results"
+      - name: Compare with committed results
+        run: |
+          diff -u demo/results/results.json "${{ runner.temp }}/demo-results/results.json"
+          diff -u demo/results/summary.md "${{ runner.temp }}/demo-results/summary.md"
+      - name: Record provenance and checksums
+        if: always()
+        run: |
+          mkdir -p "${{ runner.temp }}/demo-results"
+          version=$(python3 -B -c "import sys; sys.path.insert(0, '.'); import lab; print(lab.VERSION)")
+          lab_pwsh=$(python3 -B -c "import sys; sys.path.insert(0, '.'); import lab; print(lab.find_pwsh() or '')")
+          pwsh_version=$("$lab_pwsh" -NoLogo -NoProfile -NonInteractive -Command '$PSVersionTable.PSVersion.ToString()' || echo unknown)
+          cd "${{ runner.temp }}/demo-results"
+          { echo "version: ${version}"; echo "commit: ${GITHUB_SHA}"; echo "run: ${GITHUB_RUN_ID} attempt ${GITHUB_RUN_ATTEMPT}"; echo "python: $(python3 --version)"; echo "pwsh: ${pwsh_version}"; echo "runner image: ${ImageOS:-unknown} ${ImageVersion:-unknown}"; } > provenance.txt
+          sha256sum results.json summary.md provenance.txt > SHA256SUMS.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: demo-results
+          path: ${{ runner.temp }}/demo-results

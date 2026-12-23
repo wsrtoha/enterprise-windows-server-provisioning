@@ -1,0 +1,295 @@
+[
+  {
+    "id": "T01",
+    "label": "Edge profile: plan, apply, simulated boot, resume, validate, rollback",
+    "steps": [
+      {
+        "request": "init ready\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[],\"phase\":\"BASE\",\"profile\":\"none\",\"revision\":0,\"status\":\"INITIALIZED\"}\n"
+      },
+      {
+        "request": "plan 0 edge\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[\"feature\",\"cache\"],\"phase\":\"BASE\",\"profile\":\"none\",\"revision\":0,\"status\":\"PLANNED\"}\n"
+      },
+      {
+        "request": "apply 0 edge\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[\"feature\",\"cache\"],\"phase\":\"PENDING\",\"profile\":\"edge\",\"revision\":1,\"status\":\"PENDING\"}\n"
+      },
+      {
+        "request": "restart 1\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[],\"phase\":\"BOOTED\",\"profile\":\"edge\",\"revision\":2,\"status\":\"BOOTED\"}\n"
+      },
+      {
+        "request": "resume 2\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[],\"phase\":\"ACTIVE\",\"profile\":\"edge\",\"revision\":3,\"status\":\"APPLIED\"}\n"
+      },
+      {
+        "request": "validate 3\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[],\"phase\":\"ACTIVE\",\"profile\":\"edge\",\"revision\":3,\"status\":\"VERIFIED\"}\n"
+      },
+      {
+        "request": "apply 3 edge\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[],\"phase\":\"ACTIVE\",\"profile\":\"edge\",\"revision\":3,\"status\":\"UNCHANGED\"}\n"
+      },
+      {
+        "request": "rollback 3\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[\"feature\",\"cache\"],\"phase\":\"BASE\",\"profile\":\"none\",\"revision\":4,\"status\":\"ROLLED_BACK\"}\n"
+      }
+    ]
+  },
+  {
+    "id": "T02",
+    "label": "Edge profile: repeated apply while pending, resume refused, rollback",
+    "steps": [
+      {
+        "request": "init ready\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[],\"phase\":\"BASE\",\"profile\":\"none\",\"revision\":0,\"status\":\"INITIALIZED\"}\n"
+      },
+      {
+        "request": "apply 0 edge\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[\"feature\",\"cache\"],\"phase\":\"PENDING\",\"profile\":\"edge\",\"revision\":1,\"status\":\"PENDING\"}\n"
+      },
+      {
+        "request": "apply 1 edge\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[],\"phase\":\"PENDING\",\"profile\":\"edge\",\"revision\":1,\"status\":\"PENDING\"}\n"
+      },
+      {
+        "request": "resume 1\n",
+        "expect_exit": 1,
+        "expect_stdout": "{\"status\":\"BLOCKED\"}\n"
+      },
+      {
+        "request": "rollback 1\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[\"feature\",\"cache\"],\"phase\":\"BASE\",\"profile\":\"none\",\"revision\":2,\"status\":\"ROLLED_BACK\"}\n"
+      }
+    ]
+  },
+  {
+    "id": "T03",
+    "label": "Edge profile after boot: a different target conflicts, rollback",
+    "steps": [
+      {
+        "request": "init ready\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[],\"phase\":\"BASE\",\"profile\":\"none\",\"revision\":0,\"status\":\"INITIALIZED\"}\n"
+      },
+      {
+        "request": "apply 0 edge\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[\"feature\",\"cache\"],\"phase\":\"PENDING\",\"profile\":\"edge\",\"revision\":1,\"status\":\"PENDING\"}\n"
+      },
+      {
+        "request": "restart 1\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[],\"phase\":\"BOOTED\",\"profile\":\"edge\",\"revision\":2,\"status\":\"BOOTED\"}\n"
+      },
+      {
+        "request": "plan 2 hub\n",
+        "expect_exit": 1,
+        "expect_stdout": "{\"status\":\"CONFLICT\"}\n"
+      },
+      {
+        "request": "apply 2 edge\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[],\"phase\":\"BOOTED\",\"profile\":\"edge\",\"revision\":2,\"status\":\"BOOTED\"}\n"
+      },
+      {
+        "request": "rollback 2\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[\"feature\",\"cache\"],\"phase\":\"BASE\",\"profile\":\"none\",\"revision\":3,\"status\":\"ROLLED_BACK\"}\n"
+      }
+    ]
+  },
+  {
+    "id": "T04",
+    "label": "Hub profile: full cycle including the startup policy",
+    "steps": [
+      {
+        "request": "init ready\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[],\"phase\":\"BASE\",\"profile\":\"none\",\"revision\":0,\"status\":\"INITIALIZED\"}\n"
+      },
+      {
+        "request": "plan 0 hub\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[\"feature\",\"cache\",\"startup\"],\"phase\":\"BASE\",\"profile\":\"none\",\"revision\":0,\"status\":\"PLANNED\"}\n"
+      },
+      {
+        "request": "apply 0 hub\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[\"feature\",\"cache\",\"startup\"],\"phase\":\"PENDING\",\"profile\":\"hub\",\"revision\":1,\"status\":\"PENDING\"}\n"
+      },
+      {
+        "request": "restart 1\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[],\"phase\":\"BOOTED\",\"profile\":\"hub\",\"revision\":2,\"status\":\"BOOTED\"}\n"
+      },
+      {
+        "request": "resume 2\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[],\"phase\":\"ACTIVE\",\"profile\":\"hub\",\"revision\":3,\"status\":\"APPLIED\"}\n"
+      },
+      {
+        "request": "validate 3\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[],\"phase\":\"ACTIVE\",\"profile\":\"hub\",\"revision\":3,\"status\":\"VERIFIED\"}\n"
+      },
+      {
+        "request": "apply 3 hub\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[],\"phase\":\"ACTIVE\",\"profile\":\"hub\",\"revision\":3,\"status\":\"UNCHANGED\"}\n"
+      },
+      {
+        "request": "rollback 3\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[\"feature\",\"cache\",\"startup\"],\"phase\":\"BASE\",\"profile\":\"none\",\"revision\":4,\"status\":\"ROLLED_BACK\"}\n"
+      }
+    ]
+  },
+  {
+    "id": "T05",
+    "label": "Hub profile: repeated apply while pending, resume refused, rollback",
+    "steps": [
+      {
+        "request": "init ready\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[],\"phase\":\"BASE\",\"profile\":\"none\",\"revision\":0,\"status\":\"INITIALIZED\"}\n"
+      },
+      {
+        "request": "apply 0 hub\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[\"feature\",\"cache\",\"startup\"],\"phase\":\"PENDING\",\"profile\":\"hub\",\"revision\":1,\"status\":\"PENDING\"}\n"
+      },
+      {
+        "request": "apply 1 hub\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[],\"phase\":\"PENDING\",\"profile\":\"hub\",\"revision\":1,\"status\":\"PENDING\"}\n"
+      },
+      {
+        "request": "resume 1\n",
+        "expect_exit": 1,
+        "expect_stdout": "{\"status\":\"BLOCKED\"}\n"
+      },
+      {
+        "request": "rollback 1\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[\"feature\",\"cache\",\"startup\"],\"phase\":\"BASE\",\"profile\":\"none\",\"revision\":2,\"status\":\"ROLLED_BACK\"}\n"
+      }
+    ]
+  },
+  {
+    "id": "T06",
+    "label": "Hub profile after boot: a different target conflicts, rollback",
+    "steps": [
+      {
+        "request": "init ready\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[],\"phase\":\"BASE\",\"profile\":\"none\",\"revision\":0,\"status\":\"INITIALIZED\"}\n"
+      },
+      {
+        "request": "apply 0 hub\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[\"feature\",\"cache\",\"startup\"],\"phase\":\"PENDING\",\"profile\":\"hub\",\"revision\":1,\"status\":\"PENDING\"}\n"
+      },
+      {
+        "request": "restart 1\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[],\"phase\":\"BOOTED\",\"profile\":\"hub\",\"revision\":2,\"status\":\"BOOTED\"}\n"
+      },
+      {
+        "request": "plan 2 edge\n",
+        "expect_exit": 1,
+        "expect_stdout": "{\"status\":\"CONFLICT\"}\n"
+      },
+      {
+        "request": "apply 2 hub\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[],\"phase\":\"BOOTED\",\"profile\":\"hub\",\"revision\":2,\"status\":\"BOOTED\"}\n"
+      },
+      {
+        "request": "rollback 2\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[\"feature\",\"cache\",\"startup\"],\"phase\":\"BASE\",\"profile\":\"none\",\"revision\":3,\"status\":\"ROLLED_BACK\"}\n"
+      }
+    ]
+  },
+  {
+    "id": "T07",
+    "label": "Blocked capacity: plan and apply refused, second init conflicts",
+    "steps": [
+      {
+        "request": "init blocked\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[],\"phase\":\"BASE\",\"profile\":\"none\",\"revision\":0,\"status\":\"INITIALIZED\"}\n"
+      },
+      {
+        "request": "plan 0 edge\n",
+        "expect_exit": 1,
+        "expect_stdout": "{\"status\":\"BLOCKED\"}\n"
+      },
+      {
+        "request": "apply 0 hub\n",
+        "expect_exit": 1,
+        "expect_stdout": "{\"status\":\"BLOCKED\"}\n"
+      },
+      {
+        "request": "init ready\n",
+        "expect_exit": 1,
+        "expect_stdout": "{\"status\":\"CONFLICT\"}\n"
+      }
+    ]
+  },
+  {
+    "id": "T08",
+    "label": "Stale revisions conflict before any phase check",
+    "steps": [
+      {
+        "request": "init ready\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[],\"phase\":\"BASE\",\"profile\":\"none\",\"revision\":0,\"status\":\"INITIALIZED\"}\n"
+      },
+      {
+        "request": "apply 0 hub\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[\"feature\",\"cache\",\"startup\"],\"phase\":\"PENDING\",\"profile\":\"hub\",\"revision\":1,\"status\":\"PENDING\"}\n"
+      },
+      {
+        "request": "apply 0 hub\n",
+        "expect_exit": 1,
+        "expect_stdout": "{\"status\":\"CONFLICT\"}\n"
+      },
+      {
+        "request": "restart 1\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[],\"phase\":\"BOOTED\",\"profile\":\"hub\",\"revision\":2,\"status\":\"BOOTED\"}\n"
+      },
+      {
+        "request": "resume 2\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[],\"phase\":\"ACTIVE\",\"profile\":\"hub\",\"revision\":3,\"status\":\"APPLIED\"}\n"
+      },
+      {
+        "request": "validate 2\n",
+        "expect_exit": 1,
+        "expect_stdout": "{\"status\":\"CONFLICT\"}\n"
+      },
+      {
+        "request": "validate 3\n",
+        "expect_exit": 0,
+        "expect_stdout": "{\"changes\":[],\"phase\":\"ACTIVE\",\"profile\":\"hub\",\"revision\":3,\"status\":\"VERIFIED\"}\n"
+      }
+    ]
+  }
+]

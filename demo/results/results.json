@@ -1,0 +1,690 @@
+{
+  "command": "python -I lab.py run",
+  "counts": {
+    "scenarios": {
+      "FAIL": 0,
+      "PASS": 8
+    },
+    "steps": {
+      "FAIL": 0,
+      "PASS": 49
+    }
+  },
+  "limitations": [
+    {
+      "id": "invented-settings-only",
+      "text": "Every profile and setting is invented. Nothing here reads or changes a real server."
+    },
+    {
+      "id": "simulated-boot",
+      "text": "restart writes a boot marker in the lab state. No operating system restarts, and a real reboot is not modeled."
+    },
+    {
+      "id": "trusted-workspace",
+      "text": "The working directory must be private and trusted. Hostile same-user processes are out of scope."
+    }
+  ],
+  "scenarios": [
+    {
+      "check": "PASS",
+      "id": "T01",
+      "label": "Edge profile: plan, apply, simulated boot, resume, validate, rollback",
+      "steps": [
+        {
+          "answer": {
+            "changes": [],
+            "phase": "BASE",
+            "profile": "none",
+            "revision": 0,
+            "status": "INITIALIZED"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "init ready\n"
+        },
+        {
+          "answer": {
+            "changes": [
+              "feature",
+              "cache"
+            ],
+            "phase": "BASE",
+            "profile": "none",
+            "revision": 0,
+            "status": "PLANNED"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "plan 0 edge\n"
+        },
+        {
+          "answer": {
+            "changes": [
+              "feature",
+              "cache"
+            ],
+            "phase": "PENDING",
+            "profile": "edge",
+            "revision": 1,
+            "status": "PENDING"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "apply 0 edge\n"
+        },
+        {
+          "answer": {
+            "changes": [],
+            "phase": "BOOTED",
+            "profile": "edge",
+            "revision": 2,
+            "status": "BOOTED"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "restart 1\n"
+        },
+        {
+          "answer": {
+            "changes": [],
+            "phase": "ACTIVE",
+            "profile": "edge",
+            "revision": 3,
+            "status": "APPLIED"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "resume 2\n"
+        },
+        {
+          "answer": {
+            "changes": [],
+            "phase": "ACTIVE",
+            "profile": "edge",
+            "revision": 3,
+            "status": "VERIFIED"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "validate 3\n"
+        },
+        {
+          "answer": {
+            "changes": [],
+            "phase": "ACTIVE",
+            "profile": "edge",
+            "revision": 3,
+            "status": "UNCHANGED"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "apply 3 edge\n"
+        },
+        {
+          "answer": {
+            "changes": [
+              "feature",
+              "cache"
+            ],
+            "phase": "BASE",
+            "profile": "none",
+            "revision": 4,
+            "status": "ROLLED_BACK"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "rollback 3\n"
+        }
+      ]
+    },
+    {
+      "check": "PASS",
+      "id": "T02",
+      "label": "Edge profile: repeated apply while pending, resume refused, rollback",
+      "steps": [
+        {
+          "answer": {
+            "changes": [],
+            "phase": "BASE",
+            "profile": "none",
+            "revision": 0,
+            "status": "INITIALIZED"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "init ready\n"
+        },
+        {
+          "answer": {
+            "changes": [
+              "feature",
+              "cache"
+            ],
+            "phase": "PENDING",
+            "profile": "edge",
+            "revision": 1,
+            "status": "PENDING"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "apply 0 edge\n"
+        },
+        {
+          "answer": {
+            "changes": [],
+            "phase": "PENDING",
+            "profile": "edge",
+            "revision": 1,
+            "status": "PENDING"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "apply 1 edge\n"
+        },
+        {
+          "answer": {
+            "status": "BLOCKED"
+          },
+          "check": "PASS",
+          "exit": 1,
+          "request": "resume 1\n"
+        },
+        {
+          "answer": {
+            "changes": [
+              "feature",
+              "cache"
+            ],
+            "phase": "BASE",
+            "profile": "none",
+            "revision": 2,
+            "status": "ROLLED_BACK"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "rollback 1\n"
+        }
+      ]
+    },
+    {
+      "check": "PASS",
+      "id": "T03",
+      "label": "Edge profile after boot: a different target conflicts, rollback",
+      "steps": [
+        {
+          "answer": {
+            "changes": [],
+            "phase": "BASE",
+            "profile": "none",
+            "revision": 0,
+            "status": "INITIALIZED"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "init ready\n"
+        },
+        {
+          "answer": {
+            "changes": [
+              "feature",
+              "cache"
+            ],
+            "phase": "PENDING",
+            "profile": "edge",
+            "revision": 1,
+            "status": "PENDING"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "apply 0 edge\n"
+        },
+        {
+          "answer": {
+            "changes": [],
+            "phase": "BOOTED",
+            "profile": "edge",
+            "revision": 2,
+            "status": "BOOTED"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "restart 1\n"
+        },
+        {
+          "answer": {
+            "status": "CONFLICT"
+          },
+          "check": "PASS",
+          "exit": 1,
+          "request": "plan 2 hub\n"
+        },
+        {
+          "answer": {
+            "changes": [],
+            "phase": "BOOTED",
+            "profile": "edge",
+            "revision": 2,
+            "status": "BOOTED"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "apply 2 edge\n"
+        },
+        {
+          "answer": {
+            "changes": [
+              "feature",
+              "cache"
+            ],
+            "phase": "BASE",
+            "profile": "none",
+            "revision": 3,
+            "status": "ROLLED_BACK"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "rollback 2\n"
+        }
+      ]
+    },
+    {
+      "check": "PASS",
+      "id": "T04",
+      "label": "Hub profile: full cycle including the startup policy",
+      "steps": [
+        {
+          "answer": {
+            "changes": [],
+            "phase": "BASE",
+            "profile": "none",
+            "revision": 0,
+            "status": "INITIALIZED"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "init ready\n"
+        },
+        {
+          "answer": {
+            "changes": [
+              "feature",
+              "cache",
+              "startup"
+            ],
+            "phase": "BASE",
+            "profile": "none",
+            "revision": 0,
+            "status": "PLANNED"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "plan 0 hub\n"
+        },
+        {
+          "answer": {
+            "changes": [
+              "feature",
+              "cache",
+              "startup"
+            ],
+            "phase": "PENDING",
+            "profile": "hub",
+            "revision": 1,
+            "status": "PENDING"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "apply 0 hub\n"
+        },
+        {
+          "answer": {
+            "changes": [],
+            "phase": "BOOTED",
+            "profile": "hub",
+            "revision": 2,
+            "status": "BOOTED"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "restart 1\n"
+        },
+        {
+          "answer": {
+            "changes": [],
+            "phase": "ACTIVE",
+            "profile": "hub",
+            "revision": 3,
+            "status": "APPLIED"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "resume 2\n"
+        },
+        {
+          "answer": {
+            "changes": [],
+            "phase": "ACTIVE",
+            "profile": "hub",
+            "revision": 3,
+            "status": "VERIFIED"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "validate 3\n"
+        },
+        {
+          "answer": {
+            "changes": [],
+            "phase": "ACTIVE",
+            "profile": "hub",
+            "revision": 3,
+            "status": "UNCHANGED"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "apply 3 hub\n"
+        },
+        {
+          "answer": {
+            "changes": [
+              "feature",
+              "cache",
+              "startup"
+            ],
+            "phase": "BASE",
+            "profile": "none",
+            "revision": 4,
+            "status": "ROLLED_BACK"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "rollback 3\n"
+        }
+      ]
+    },
+    {
+      "check": "PASS",
+      "id": "T05",
+      "label": "Hub profile: repeated apply while pending, resume refused, rollback",
+      "steps": [
+        {
+          "answer": {
+            "changes": [],
+            "phase": "BASE",
+            "profile": "none",
+            "revision": 0,
+            "status": "INITIALIZED"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "init ready\n"
+        },
+        {
+          "answer": {
+            "changes": [
+              "feature",
+              "cache",
+              "startup"
+            ],
+            "phase": "PENDING",
+            "profile": "hub",
+            "revision": 1,
+            "status": "PENDING"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "apply 0 hub\n"
+        },
+        {
+          "answer": {
+            "changes": [],
+            "phase": "PENDING",
+            "profile": "hub",
+            "revision": 1,
+            "status": "PENDING"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "apply 1 hub\n"
+        },
+        {
+          "answer": {
+            "status": "BLOCKED"
+          },
+          "check": "PASS",
+          "exit": 1,
+          "request": "resume 1\n"
+        },
+        {
+          "answer": {
+            "changes": [
+              "feature",
+              "cache",
+              "startup"
+            ],
+            "phase": "BASE",
+            "profile": "none",
+            "revision": 2,
+            "status": "ROLLED_BACK"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "rollback 1\n"
+        }
+      ]
+    },
+    {
+      "check": "PASS",
+      "id": "T06",
+      "label": "Hub profile after boot: a different target conflicts, rollback",
+      "steps": [
+        {
+          "answer": {
+            "changes": [],
+            "phase": "BASE",
+            "profile": "none",
+            "revision": 0,
+            "status": "INITIALIZED"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "init ready\n"
+        },
+        {
+          "answer": {
+            "changes": [
+              "feature",
+              "cache",
+              "startup"
+            ],
+            "phase": "PENDING",
+            "profile": "hub",
+            "revision": 1,
+            "status": "PENDING"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "apply 0 hub\n"
+        },
+        {
+          "answer": {
+            "changes": [],
+            "phase": "BOOTED",
+            "profile": "hub",
+            "revision": 2,
+            "status": "BOOTED"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "restart 1\n"
+        },
+        {
+          "answer": {
+            "status": "CONFLICT"
+          },
+          "check": "PASS",
+          "exit": 1,
+          "request": "plan 2 edge\n"
+        },
+        {
+          "answer": {
+            "changes": [],
+            "phase": "BOOTED",
+            "profile": "hub",
+            "revision": 2,
+            "status": "BOOTED"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "apply 2 hub\n"
+        },
+        {
+          "answer": {
+            "changes": [
+              "feature",
+              "cache",
+              "startup"
+            ],
+            "phase": "BASE",
+            "profile": "none",
+            "revision": 3,
+            "status": "ROLLED_BACK"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "rollback 2\n"
+        }
+      ]
+    },
+    {
+      "check": "PASS",
+      "id": "T07",
+      "label": "Blocked capacity: plan and apply refused, second init conflicts",
+      "steps": [
+        {
+          "answer": {
+            "changes": [],
+            "phase": "BASE",
+            "profile": "none",
+            "revision": 0,
+            "status": "INITIALIZED"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "init blocked\n"
+        },
+        {
+          "answer": {
+            "status": "BLOCKED"
+          },
+          "check": "PASS",
+          "exit": 1,
+          "request": "plan 0 edge\n"
+        },
+        {
+          "answer": {
+            "status": "BLOCKED"
+          },
+          "check": "PASS",
+          "exit": 1,
+          "request": "apply 0 hub\n"
+        },
+        {
+          "answer": {
+            "status": "CONFLICT"
+          },
+          "check": "PASS",
+          "exit": 1,
+          "request": "init ready\n"
+        }
+      ]
+    },
+    {
+      "check": "PASS",
+      "id": "T08",
+      "label": "Stale revisions conflict before any phase check",
+      "steps": [
+        {
+          "answer": {
+            "changes": [],
+            "phase": "BASE",
+            "profile": "none",
+            "revision": 0,
+            "status": "INITIALIZED"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "init ready\n"
+        },
+        {
+          "answer": {
+            "changes": [
+              "feature",
+              "cache",
+              "startup"
+            ],
+            "phase": "PENDING",
+            "profile": "hub",
+            "revision": 1,
+            "status": "PENDING"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "apply 0 hub\n"
+        },
+        {
+          "answer": {
+            "status": "CONFLICT"
+          },
+          "check": "PASS",
+          "exit": 1,
+          "request": "apply 0 hub\n"
+        },
+        {
+          "answer": {
+            "changes": [],
+            "phase": "BOOTED",
+            "profile": "hub",
+            "revision": 2,
+            "status": "BOOTED"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "restart 1\n"
+        },
+        {
+          "answer": {
+            "changes": [],
+            "phase": "ACTIVE",
+            "profile": "hub",
+            "revision": 3,
+            "status": "APPLIED"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "resume 2\n"
+        },
+        {
+          "answer": {
+            "status": "CONFLICT"
+          },
+          "check": "PASS",
+          "exit": 1,
+          "request": "validate 2\n"
+        },
+        {
+          "answer": {
+            "changes": [],
+            "phase": "ACTIVE",
+            "profile": "hub",
+            "revision": 3,
+            "status": "VERIFIED"
+          },
+          "check": "PASS",
+          "exit": 0,
+          "request": "validate 3\n"
+        }
+      ]
+    }
+  ]
+}

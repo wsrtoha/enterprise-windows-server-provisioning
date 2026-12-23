@@ -1,0 +1,16 @@
+[
+ {
+  "rule": "P-1",
+  "path": "LICENSE",
+  "line": 4,
+  "line_sha256": "2092e59bcb57103b189a1c626fdde10acc7b2e767233dcd09ef255e040c632b3",
+  "reason": "LICENSE_CANONICAL_URL"
+ },
+ {
+  "rule": "P-1",
+  "path": "LICENSE",
+  "line": 196,
+  "line_sha256": "424a3b75a836a1b3070dc187fcfcbd02c0c64e15cbfbc6e5e762d1a3f98a9f7f",
+  "reason": "LICENSE_CANONICAL_URL"
+ }
+]

@@ -1,0 +1,13 @@
+flowchart LR
+    cli["lab.py: arguments must be exactly run"] -->|other arguments| usage["USAGE, exit 2, input not read"]
+    cli --> read["read at most 65 bytes, exact request grammar"]
+    read -->|anything else| invalid["INVALID, exit 2, workspace untouched"]
+    read --> ws["workspace checks: owner-only, outside the checkout, no linked or special state or lock path"]
+    ws --> lock["state.lock: exclusive OS lock, bounded wait or BUSY"]
+    lock --> load["state.json: strict canonical schema and invariants, else CORRUPT"]
+    load --> engine["engine/provisioning.ps1 in pwsh 7: preflight, diff, transitions, validation, rollback"]
+    engine --> check["adapter checks the answer, else IO_ERROR"]
+    check -->|mutation| commit["unique temp file, fsync, atomic replace"]
+    check --> out["one sorted JSON line: exit 0, 1, 2 or 3"]
+    commit --> out
+    cli -.->|Ctrl-C| stop["exit 130, own temp file removed"]

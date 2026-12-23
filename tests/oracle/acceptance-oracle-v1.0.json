@@ -1,0 +1,2232 @@
+{
+  "cases": [
+    {
+      "id": "T01",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            105,
+            110,
+            105,
+            116,
+            32,
+            114,
+            101,
+            97,
+            100,
+            121,
+            10
+          ],
+          "stdout": "{\"changes\":[],\"phase\":\"BASE\",\"profile\":\"none\",\"revision\":0,\"status\":\"INITIALIZED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            112,
+            108,
+            97,
+            110,
+            32,
+            48,
+            32,
+            101,
+            100,
+            103,
+            101,
+            10
+          ],
+          "stdout": "{\"changes\":[\"feature\",\"cache\"],\"phase\":\"BASE\",\"profile\":\"none\",\"revision\":0,\"status\":\"PLANNED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            97,
+            112,
+            112,
+            108,
+            121,
+            32,
+            48,
+            32,
+            101,
+            100,
+            103,
+            101,
+            10
+          ],
+          "stdout": "{\"changes\":[\"feature\",\"cache\"],\"phase\":\"PENDING\",\"profile\":\"edge\",\"revision\":1,\"status\":\"PENDING\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            114,
+            101,
+            115,
+            116,
+            97,
+            114,
+            116,
+            32,
+            49,
+            10
+          ],
+          "stdout": "{\"changes\":[],\"phase\":\"BOOTED\",\"profile\":\"edge\",\"revision\":2,\"status\":\"BOOTED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            114,
+            101,
+            115,
+            117,
+            109,
+            101,
+            32,
+            50,
+            10
+          ],
+          "stdout": "{\"changes\":[],\"phase\":\"ACTIVE\",\"profile\":\"edge\",\"revision\":3,\"status\":\"APPLIED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            118,
+            97,
+            108,
+            105,
+            100,
+            97,
+            116,
+            101,
+            32,
+            51,
+            10
+          ],
+          "stdout": "{\"changes\":[],\"phase\":\"ACTIVE\",\"profile\":\"edge\",\"revision\":3,\"status\":\"VERIFIED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            97,
+            112,
+            112,
+            108,
+            121,
+            32,
+            51,
+            32,
+            101,
+            100,
+            103,
+            101,
+            10
+          ],
+          "stdout": "{\"changes\":[],\"phase\":\"ACTIVE\",\"profile\":\"edge\",\"revision\":3,\"status\":\"UNCHANGED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            114,
+            111,
+            108,
+            108,
+            98,
+            97,
+            99,
+            107,
+            32,
+            51,
+            10
+          ],
+          "stdout": "{\"changes\":[\"feature\",\"cache\"],\"phase\":\"BASE\",\"profile\":\"none\",\"revision\":4,\"status\":\"ROLLED_BACK\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            105,
+            110,
+            105,
+            116,
+            32,
+            114,
+            101,
+            97,
+            100,
+            121,
+            10
+          ],
+          "stdout": "{\"changes\":[],\"phase\":\"BASE\",\"profile\":\"none\",\"revision\":0,\"status\":\"INITIALIZED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            97,
+            112,
+            112,
+            108,
+            121,
+            32,
+            48,
+            32,
+            101,
+            100,
+            103,
+            101,
+            10
+          ],
+          "stdout": "{\"changes\":[\"feature\",\"cache\"],\"phase\":\"PENDING\",\"profile\":\"edge\",\"revision\":1,\"status\":\"PENDING\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            97,
+            112,
+            112,
+            108,
+            121,
+            32,
+            49,
+            32,
+            101,
+            100,
+            103,
+            101,
+            10
+          ],
+          "stdout": "{\"changes\":[],\"phase\":\"PENDING\",\"profile\":\"edge\",\"revision\":1,\"status\":\"PENDING\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 1,
+          "stderr": "",
+          "stdin_bytes": [
+            114,
+            101,
+            115,
+            117,
+            109,
+            101,
+            32,
+            49,
+            10
+          ],
+          "stdout": "{\"status\":\"BLOCKED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            114,
+            111,
+            108,
+            108,
+            98,
+            97,
+            99,
+            107,
+            32,
+            49,
+            10
+          ],
+          "stdout": "{\"changes\":[\"feature\",\"cache\"],\"phase\":\"BASE\",\"profile\":\"none\",\"revision\":2,\"status\":\"ROLLED_BACK\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T03",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            105,
+            110,
+            105,
+            116,
+            32,
+            114,
+            101,
+            97,
+            100,
+            121,
+            10
+          ],
+          "stdout": "{\"changes\":[],\"phase\":\"BASE\",\"profile\":\"none\",\"revision\":0,\"status\":\"INITIALIZED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            97,
+            112,
+            112,
+            108,
+            121,
+            32,
+            48,
+            32,
+            101,
+            100,
+            103,
+            101,
+            10
+          ],
+          "stdout": "{\"changes\":[\"feature\",\"cache\"],\"phase\":\"PENDING\",\"profile\":\"edge\",\"revision\":1,\"status\":\"PENDING\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            114,
+            101,
+            115,
+            116,
+            97,
+            114,
+            116,
+            32,
+            49,
+            10
+          ],
+          "stdout": "{\"changes\":[],\"phase\":\"BOOTED\",\"profile\":\"edge\",\"revision\":2,\"status\":\"BOOTED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 1,
+          "stderr": "",
+          "stdin_bytes": [
+            112,
+            108,
+            97,
+            110,
+            32,
+            50,
+            32,
+            104,
+            117,
+            98,
+            10
+          ],
+          "stdout": "{\"status\":\"CONFLICT\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            97,
+            112,
+            112,
+            108,
+            121,
+            32,
+            50,
+            32,
+            101,
+            100,
+            103,
+            101,
+            10
+          ],
+          "stdout": "{\"changes\":[],\"phase\":\"BOOTED\",\"profile\":\"edge\",\"revision\":2,\"status\":\"BOOTED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            114,
+            111,
+            108,
+            108,
+            98,
+            97,
+            99,
+            107,
+            32,
+            50,
+            10
+          ],
+          "stdout": "{\"changes\":[\"feature\",\"cache\"],\"phase\":\"BASE\",\"profile\":\"none\",\"revision\":3,\"status\":\"ROLLED_BACK\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T04",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            105,
+            110,
+            105,
+            116,
+            32,
+            114,
+            101,
+            97,
+            100,
+            121,
+            10
+          ],
+          "stdout": "{\"changes\":[],\"phase\":\"BASE\",\"profile\":\"none\",\"revision\":0,\"status\":\"INITIALIZED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            112,
+            108,
+            97,
+            110,
+            32,
+            48,
+            32,
+            104,
+            117,
+            98,
+            10
+          ],
+          "stdout": "{\"changes\":[\"feature\",\"cache\",\"startup\"],\"phase\":\"BASE\",\"profile\":\"none\",\"revision\":0,\"status\":\"PLANNED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            97,
+            112,
+            112,
+            108,
+            121,
+            32,
+            48,
+            32,
+            104,
+            117,
+            98,
+            10
+          ],
+          "stdout": "{\"changes\":[\"feature\",\"cache\",\"startup\"],\"phase\":\"PENDING\",\"profile\":\"hub\",\"revision\":1,\"status\":\"PENDING\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            114,
+            101,
+            115,
+            116,
+            97,
+            114,
+            116,
+            32,
+            49,
+            10
+          ],
+          "stdout": "{\"changes\":[],\"phase\":\"BOOTED\",\"profile\":\"hub\",\"revision\":2,\"status\":\"BOOTED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            114,
+            101,
+            115,
+            117,
+            109,
+            101,
+            32,
+            50,
+            10
+          ],
+          "stdout": "{\"changes\":[],\"phase\":\"ACTIVE\",\"profile\":\"hub\",\"revision\":3,\"status\":\"APPLIED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            118,
+            97,
+            108,
+            105,
+            100,
+            97,
+            116,
+            101,
+            32,
+            51,
+            10
+          ],
+          "stdout": "{\"changes\":[],\"phase\":\"ACTIVE\",\"profile\":\"hub\",\"revision\":3,\"status\":\"VERIFIED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            97,
+            112,
+            112,
+            108,
+            121,
+            32,
+            51,
+            32,
+            104,
+            117,
+            98,
+            10
+          ],
+          "stdout": "{\"changes\":[],\"phase\":\"ACTIVE\",\"profile\":\"hub\",\"revision\":3,\"status\":\"UNCHANGED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            114,
+            111,
+            108,
+            108,
+            98,
+            97,
+            99,
+            107,
+            32,
+            51,
+            10
+          ],
+          "stdout": "{\"changes\":[\"feature\",\"cache\",\"startup\"],\"phase\":\"BASE\",\"profile\":\"none\",\"revision\":4,\"status\":\"ROLLED_BACK\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T05",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            105,
+            110,
+            105,
+            116,
+            32,
+            114,
+            101,
+            97,
+            100,
+            121,
+            10
+          ],
+          "stdout": "{\"changes\":[],\"phase\":\"BASE\",\"profile\":\"none\",\"revision\":0,\"status\":\"INITIALIZED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            97,
+            112,
+            112,
+            108,
+            121,
+            32,
+            48,
+            32,
+            104,
+            117,
+            98,
+            10
+          ],
+          "stdout": "{\"changes\":[\"feature\",\"cache\",\"startup\"],\"phase\":\"PENDING\",\"profile\":\"hub\",\"revision\":1,\"status\":\"PENDING\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            97,
+            112,
+            112,
+            108,
+            121,
+            32,
+            49,
+            32,
+            104,
+            117,
+            98,
+            10
+          ],
+          "stdout": "{\"changes\":[],\"phase\":\"PENDING\",\"profile\":\"hub\",\"revision\":1,\"status\":\"PENDING\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 1,
+          "stderr": "",
+          "stdin_bytes": [
+            114,
+            101,
+            115,
+            117,
+            109,
+            101,
+            32,
+            49,
+            10
+          ],
+          "stdout": "{\"status\":\"BLOCKED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            114,
+            111,
+            108,
+            108,
+            98,
+            97,
+            99,
+            107,
+            32,
+            49,
+            10
+          ],
+          "stdout": "{\"changes\":[\"feature\",\"cache\",\"startup\"],\"phase\":\"BASE\",\"profile\":\"none\",\"revision\":2,\"status\":\"ROLLED_BACK\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T06",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            105,
+            110,
+            105,
+            116,
+            32,
+            114,
+            101,
+            97,
+            100,
+            121,
+            10
+          ],
+          "stdout": "{\"changes\":[],\"phase\":\"BASE\",\"profile\":\"none\",\"revision\":0,\"status\":\"INITIALIZED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            97,
+            112,
+            112,
+            108,
+            121,
+            32,
+            48,
+            32,
+            104,
+            117,
+            98,
+            10
+          ],
+          "stdout": "{\"changes\":[\"feature\",\"cache\",\"startup\"],\"phase\":\"PENDING\",\"profile\":\"hub\",\"revision\":1,\"status\":\"PENDING\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            114,
+            101,
+            115,
+            116,
+            97,
+            114,
+            116,
+            32,
+            49,
+            10
+          ],
+          "stdout": "{\"changes\":[],\"phase\":\"BOOTED\",\"profile\":\"hub\",\"revision\":2,\"status\":\"BOOTED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 1,
+          "stderr": "",
+          "stdin_bytes": [
+            112,
+            108,
+            97,
+            110,
+            32,
+            50,
+            32,
+            101,
+            100,
+            103,
+            101,
+            10
+          ],
+          "stdout": "{\"status\":\"CONFLICT\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            97,
+            112,
+            112,
+            108,
+            121,
+            32,
+            50,
+            32,
+            104,
+            117,
+            98,
+            10
+          ],
+          "stdout": "{\"changes\":[],\"phase\":\"BOOTED\",\"profile\":\"hub\",\"revision\":2,\"status\":\"BOOTED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            114,
+            111,
+            108,
+            108,
+            98,
+            97,
+            99,
+            107,
+            32,
+            50,
+            10
+          ],
+          "stdout": "{\"changes\":[\"feature\",\"cache\",\"startup\"],\"phase\":\"BASE\",\"profile\":\"none\",\"revision\":3,\"status\":\"ROLLED_BACK\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T07",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            105,
+            110,
+            105,
+            116,
+            32,
+            98,
+            108,
+            111,
+            99,
+            107,
+            101,
+            100,
+            10
+          ],
+          "stdout": "{\"changes\":[],\"phase\":\"BASE\",\"profile\":\"none\",\"revision\":0,\"status\":\"INITIALIZED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 1,
+          "stderr": "",
+          "stdin_bytes": [
+            112,
+            108,
+            97,
+            110,
+            32,
+            48,
+            32,
+            101,
+            100,
+            103,
+            101,
+            10
+          ],
+          "stdout": "{\"status\":\"BLOCKED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 1,
+          "stderr": "",
+          "stdin_bytes": [
+            97,
+            112,
+            112,
+            108,
+            121,
+            32,
+            48,
+            32,
+            104,
+            117,
+            98,
+            10
+          ],
+          "stdout": "{\"status\":\"BLOCKED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 1,
+          "stderr": "",
+          "stdin_bytes": [
+            105,
+            110,
+            105,
+            116,
+            32,
+            114,
+            101,
+            97,
+            100,
+            121,
+            10
+          ],
+          "stdout": "{\"status\":\"CONFLICT\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T08",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            105,
+            110,
+            105,
+            116,
+            32,
+            114,
+            101,
+            97,
+            100,
+            121,
+            10
+          ],
+          "stdout": "{\"changes\":[],\"phase\":\"BASE\",\"profile\":\"none\",\"revision\":0,\"status\":\"INITIALIZED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            97,
+            112,
+            112,
+            108,
+            121,
+            32,
+            48,
+            32,
+            104,
+            117,
+            98,
+            10
+          ],
+          "stdout": "{\"changes\":[\"feature\",\"cache\",\"startup\"],\"phase\":\"PENDING\",\"profile\":\"hub\",\"revision\":1,\"status\":\"PENDING\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 1,
+          "stderr": "",
+          "stdin_bytes": [
+            97,
+            112,
+            112,
+            108,
+            121,
+            32,
+            48,
+            32,
+            104,
+            117,
+            98,
+            10
+          ],
+          "stdout": "{\"status\":\"CONFLICT\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            114,
+            101,
+            115,
+            116,
+            97,
+            114,
+            116,
+            32,
+            49,
+            10
+          ],
+          "stdout": "{\"changes\":[],\"phase\":\"BOOTED\",\"profile\":\"hub\",\"revision\":2,\"status\":\"BOOTED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            114,
+            101,
+            115,
+            117,
+            109,
+            101,
+            32,
+            50,
+            10
+          ],
+          "stdout": "{\"changes\":[],\"phase\":\"ACTIVE\",\"profile\":\"hub\",\"revision\":3,\"status\":\"APPLIED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 1,
+          "stderr": "",
+          "stdin_bytes": [
+            118,
+            97,
+            108,
+            105,
+            100,
+            97,
+            116,
+            101,
+            32,
+            50,
+            10
+          ],
+          "stdout": "{\"status\":\"CONFLICT\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            118,
+            97,
+            108,
+            105,
+            100,
+            97,
+            116,
+            101,
+            32,
+            51,
+            10
+          ],
+          "stdout": "{\"changes\":[],\"phase\":\"ACTIVE\",\"profile\":\"hub\",\"revision\":3,\"status\":\"VERIFIED\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T09",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            105,
+            110,
+            105,
+            116,
+            32,
+            114,
+            101,
+            97,
+            100,
+            121,
+            10
+          ],
+          "stdout": "{\"changes\":[],\"phase\":\"BASE\",\"profile\":\"none\",\"revision\":0,\"status\":\"INITIALIZED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 1,
+          "stderr": "",
+          "stdin_bytes": [
+            118,
+            97,
+            108,
+            105,
+            100,
+            97,
+            116,
+            101,
+            32,
+            48,
+            10
+          ],
+          "stdout": "{\"status\":\"BLOCKED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 1,
+          "stderr": "",
+          "stdin_bytes": [
+            114,
+            101,
+            115,
+            117,
+            109,
+            101,
+            32,
+            48,
+            10
+          ],
+          "stdout": "{\"status\":\"BLOCKED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 1,
+          "stderr": "",
+          "stdin_bytes": [
+            114,
+            101,
+            115,
+            116,
+            97,
+            114,
+            116,
+            32,
+            48,
+            10
+          ],
+          "stdout": "{\"status\":\"BLOCKED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 1,
+          "stderr": "",
+          "stdin_bytes": [
+            114,
+            111,
+            108,
+            108,
+            98,
+            97,
+            99,
+            107,
+            32,
+            48,
+            10
+          ],
+          "stdout": "{\"status\":\"BLOCKED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 1,
+          "stderr": "",
+          "stdin_bytes": [
+            112,
+            108,
+            97,
+            110,
+            32,
+            49,
+            32,
+            101,
+            100,
+            103,
+            101,
+            10
+          ],
+          "stdout": "{\"status\":\"CONFLICT\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T10",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            105,
+            110,
+            105,
+            116,
+            32,
+            114,
+            101,
+            97,
+            100,
+            121,
+            10
+          ],
+          "stdout": "{\"changes\":[],\"phase\":\"BASE\",\"profile\":\"none\",\"revision\":0,\"status\":\"INITIALIZED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            97,
+            112,
+            112,
+            108,
+            121,
+            32,
+            48,
+            32,
+            104,
+            117,
+            98,
+            10
+          ],
+          "stdout": "{\"changes\":[\"feature\",\"cache\",\"startup\"],\"phase\":\"PENDING\",\"profile\":\"hub\",\"revision\":1,\"status\":\"PENDING\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            112,
+            108,
+            97,
+            110,
+            32,
+            49,
+            32,
+            104,
+            117,
+            98,
+            10
+          ],
+          "stdout": "{\"changes\":[],\"phase\":\"PENDING\",\"profile\":\"hub\",\"revision\":1,\"status\":\"PENDING\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            114,
+            101,
+            115,
+            116,
+            97,
+            114,
+            116,
+            32,
+            49,
+            10
+          ],
+          "stdout": "{\"changes\":[],\"phase\":\"BOOTED\",\"profile\":\"hub\",\"revision\":2,\"status\":\"BOOTED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 1,
+          "stderr": "",
+          "stdin_bytes": [
+            114,
+            101,
+            115,
+            116,
+            97,
+            114,
+            116,
+            32,
+            50,
+            10
+          ],
+          "stdout": "{\"status\":\"BLOCKED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            114,
+            101,
+            115,
+            117,
+            109,
+            101,
+            32,
+            50,
+            10
+          ],
+          "stdout": "{\"changes\":[],\"phase\":\"ACTIVE\",\"profile\":\"hub\",\"revision\":3,\"status\":\"APPLIED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 1,
+          "stderr": "",
+          "stdin_bytes": [
+            114,
+            101,
+            115,
+            117,
+            109,
+            101,
+            32,
+            51,
+            10
+          ],
+          "stdout": "{\"status\":\"BLOCKED\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 1,
+          "stderr": "",
+          "stdin_bytes": [
+            97,
+            112,
+            112,
+            108,
+            121,
+            32,
+            51,
+            32,
+            101,
+            100,
+            103,
+            101,
+            10
+          ],
+          "stdout": "{\"status\":\"CONFLICT\"}\n"
+        },
+        {
+          "argv": [],
+          "exit": 0,
+          "stderr": "",
+          "stdin_bytes": [
+            118,
+            97,
+            108,
+            105,
+            100,
+            97,
+            116,
+            101,
+            32,
+            51,
+            10
+          ],
+          "stdout": "{\"changes\":[],\"phase\":\"ACTIVE\",\"profile\":\"hub\",\"revision\":3,\"status\":\"VERIFIED\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T11",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 1,
+          "stderr": "",
+          "stdin_bytes": [
+            112,
+            108,
+            97,
+            110,
+            32,
+            48,
+            32,
+            101,
+            100,
+            103,
+            101,
+            10
+          ],
+          "stdout": "{\"status\":\"MISSING\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T12",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 1,
+          "stderr": "",
+          "stdin_bytes": [
+            97,
+            112,
+            112,
+            108,
+            121,
+            32,
+            48,
+            32,
+            104,
+            117,
+            98,
+            10
+          ],
+          "stdout": "{\"status\":\"MISSING\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T13",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 1,
+          "stderr": "",
+          "stdin_bytes": [
+            118,
+            97,
+            108,
+            105,
+            100,
+            97,
+            116,
+            101,
+            32,
+            48,
+            10
+          ],
+          "stdout": "{\"status\":\"MISSING\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T14",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 1,
+          "stderr": "",
+          "stdin_bytes": [
+            114,
+            101,
+            115,
+            116,
+            97,
+            114,
+            116,
+            32,
+            48,
+            10
+          ],
+          "stdout": "{\"status\":\"MISSING\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T15",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 1,
+          "stderr": "",
+          "stdin_bytes": [
+            114,
+            101,
+            115,
+            117,
+            109,
+            101,
+            32,
+            48,
+            10
+          ],
+          "stdout": "{\"status\":\"MISSING\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T16",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 1,
+          "stderr": "",
+          "stdin_bytes": [
+            114,
+            111,
+            108,
+            108,
+            98,
+            97,
+            99,
+            107,
+            32,
+            48,
+            10
+          ],
+          "stdout": "{\"status\":\"MISSING\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T17",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 2,
+          "stderr": "",
+          "stdin_bytes": [],
+          "stdout": "{\"status\":\"INVALID\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T18",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 2,
+          "stderr": "",
+          "stdin_bytes": [
+            105,
+            110,
+            105,
+            116,
+            32,
+            114,
+            101,
+            97,
+            100,
+            121
+          ],
+          "stdout": "{\"status\":\"INVALID\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T19",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 2,
+          "stderr": "",
+          "stdin_bytes": [
+            105,
+            110,
+            105,
+            116,
+            32,
+            114,
+            101,
+            97,
+            100,
+            121,
+            13,
+            10
+          ],
+          "stdout": "{\"status\":\"INVALID\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T20",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 2,
+          "stderr": "",
+          "stdin_bytes": [
+            105,
+            110,
+            105,
+            116,
+            32,
+            114,
+            101,
+            97,
+            100,
+            121,
+            10,
+            10
+          ],
+          "stdout": "{\"status\":\"INVALID\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T21",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 2,
+          "stderr": "",
+          "stdin_bytes": [
+            105,
+            110,
+            105,
+            116,
+            32,
+            114,
+            101,
+            97,
+            100,
+            121,
+            0,
+            10
+          ],
+          "stdout": "{\"status\":\"INVALID\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T22",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 2,
+          "stderr": "",
+          "stdin_bytes": [
+            239,
+            187,
+            191,
+            105,
+            110,
+            105,
+            116,
+            32,
+            114,
+            101,
+            97,
+            100,
+            121,
+            10
+          ],
+          "stdout": "{\"status\":\"INVALID\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T23",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 2,
+          "stderr": "",
+          "stdin_bytes": [
+            255
+          ],
+          "stdout": "{\"status\":\"INVALID\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T24",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 2,
+          "stderr": "",
+          "stdin_bytes": [
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120
+          ],
+          "stdout": "{\"status\":\"INVALID\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T25",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 2,
+          "stderr": "",
+          "stdin_bytes": [
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120,
+            120
+          ],
+          "stdout": "{\"status\":\"INVALID\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T26",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 2,
+          "stderr": "",
+          "stdin_bytes": [
+            32,
+            105,
+            110,
+            105,
+            116,
+            32,
+            114,
+            101,
+            97,
+            100,
+            121,
+            10
+          ],
+          "stdout": "{\"status\":\"INVALID\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T27",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 2,
+          "stderr": "",
+          "stdin_bytes": [
+            105,
+            110,
+            105,
+            116,
+            32,
+            32,
+            114,
+            101,
+            97,
+            100,
+            121,
+            10
+          ],
+          "stdout": "{\"status\":\"INVALID\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T28",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 2,
+          "stderr": "",
+          "stdin_bytes": [
+            105,
+            110,
+            105,
+            116,
+            32,
+            82,
+            101,
+            97,
+            100,
+            121,
+            10
+          ],
+          "stdout": "{\"status\":\"INVALID\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T29",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 2,
+          "stderr": "",
+          "stdin_bytes": [
+            105,
+            110,
+            105,
+            116,
+            32,
+            114,
+            101,
+            97,
+            100,
+            121,
+            32,
+            10
+          ],
+          "stdout": "{\"status\":\"INVALID\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T30",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 2,
+          "stderr": "",
+          "stdin_bytes": [
+            105,
+            110,
+            105,
+            116,
+            9,
+            114,
+            101,
+            97,
+            100,
+            121,
+            10
+          ],
+          "stdout": "{\"status\":\"INVALID\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T31",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 2,
+          "stderr": "",
+          "stdin_bytes": [
+            112,
+            108,
+            97,
+            110,
+            32,
+            48,
+            10
+          ],
+          "stdout": "{\"status\":\"INVALID\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T32",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 2,
+          "stderr": "",
+          "stdin_bytes": [
+            112,
+            108,
+            97,
+            110,
+            32,
+            48,
+            48,
+            32,
+            101,
+            100,
+            103,
+            101,
+            10
+          ],
+          "stdout": "{\"status\":\"INVALID\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T33",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 2,
+          "stderr": "",
+          "stdin_bytes": [
+            112,
+            108,
+            97,
+            110,
+            32,
+            43,
+            49,
+            32,
+            101,
+            100,
+            103,
+            101,
+            10
+          ],
+          "stdout": "{\"status\":\"INVALID\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T34",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 2,
+          "stderr": "",
+          "stdin_bytes": [
+            97,
+            112,
+            112,
+            108,
+            121,
+            32,
+            45,
+            49,
+            32,
+            101,
+            100,
+            103,
+            101,
+            10
+          ],
+          "stdout": "{\"status\":\"INVALID\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T35",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 2,
+          "stderr": "",
+          "stdin_bytes": [
+            97,
+            112,
+            112,
+            108,
+            121,
+            32,
+            49,
+            48,
+            48,
+            48,
+            32,
+            104,
+            117,
+            98,
+            10
+          ],
+          "stdout": "{\"status\":\"INVALID\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T36",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 2,
+          "stderr": "",
+          "stdin_bytes": [
+            97,
+            112,
+            112,
+            108,
+            121,
+            32,
+            49,
+            46,
+            48,
+            32,
+            104,
+            117,
+            98,
+            10
+          ],
+          "stdout": "{\"status\":\"INVALID\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T37",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 2,
+          "stderr": "",
+          "stdin_bytes": [
+            97,
+            112,
+            112,
+            108,
+            121,
+            32,
+            48,
+            32,
+            111,
+            116,
+            104,
+            101,
+            114,
+            10
+          ],
+          "stdout": "{\"status\":\"INVALID\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T38",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 2,
+          "stderr": "",
+          "stdin_bytes": [
+            97,
+            112,
+            112,
+            108,
+            121,
+            32,
+            48,
+            32,
+            72,
+            85,
+            66,
+            10
+          ],
+          "stdout": "{\"status\":\"INVALID\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T39",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 2,
+          "stderr": "",
+          "stdin_bytes": [
+            114,
+            101,
+            115,
+            116,
+            97,
+            114,
+            116,
+            32,
+            48,
+            32,
+            110,
+            111,
+            119,
+            10
+          ],
+          "stdout": "{\"status\":\"INVALID\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T40",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 2,
+          "stderr": "",
+          "stdin_bytes": [
+            114,
+            101,
+            115,
+            117,
+            109,
+            101,
+            10
+          ],
+          "stdout": "{\"status\":\"INVALID\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T41",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 2,
+          "stderr": "",
+          "stdin_bytes": [
+            118,
+            97,
+            108,
+            105,
+            100,
+            97,
+            116,
+            101,
+            32,
+            48,
+            32,
+            104,
+            117,
+            98,
+            10
+          ],
+          "stdout": "{\"status\":\"INVALID\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T42",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 2,
+          "stderr": "",
+          "stdin_bytes": [
+            114,
+            111,
+            108,
+            108,
+            98,
+            97,
+            99,
+            107,
+            32,
+            48,
+            32,
+            10
+          ],
+          "stdout": "{\"status\":\"INVALID\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T43",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 2,
+          "stderr": "",
+          "stdin_bytes": [
+            114,
+            117,
+            110,
+            10
+          ],
+          "stdout": "{\"status\":\"INVALID\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T44",
+      "steps": [
+        {
+          "argv": [],
+          "exit": 2,
+          "stderr": "",
+          "stdin_bytes": [
+            105,
+            110,
+            105,
+            116,
+            32,
+            114,
+            101,
+            97,
+            100,
+            121,
+            10,
+            118,
+            97,
+            108,
+            105,
+            100,
+            97,
+            116,
+            101,
+            32,
+            48,
+            10
+          ],
+          "stdout": "{\"status\":\"INVALID\"}\n"
+        }
+      ]
+    },
+    {
+      "id": "T45",
+      "steps": [
+        {
+          "argv": [
+            "extra"
+          ],
+          "exit": 2,
+          "stderr": "",
+          "stdin_bytes": [
+            105,
+            110,
+            105,
+            116,
+            32,
+            114,
+            101,
+            97,
+            100,
+            121,
+            10
+          ],
+          "stdout": "{\"status\":\"USAGE\"}\n"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# Keep every file byte for byte on every platform: the tests compare exact bytes and digests.
+* -text
